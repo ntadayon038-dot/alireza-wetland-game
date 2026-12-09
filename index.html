@@ -1,9 +1,134 @@
-🦆 ماموریت نجات تالاب کافتر
-به تالاب کافتر کمک کن! زباله‌ها را جمع کن، پرنده‌ها را نجات بده و به پرسش‌های محیط‌زیستی پاسخ بده.
-⭐ امتیاز: 0
-🗑️ زباله‌ها: 0/5
-مرحله: 1/3
-آماده‌ای قهرمان تالاب؟
-با دکمه‌های چپ و راست حرکت کن و زباله‌ها را جمع‌آوری کن. سپس به پرسش مرحله پاسخ بده.
-شروع مأموریت
-ساخته‌شده برای آموزش حفاظت از طبیعت و تالاب کافتر
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f72">
+<title>ماموریت نجات تالاب کافتر</title>
+<style>
+:root{--deep:#075b52;--green:#0b8f78;--mint:#dff7ed;--sky:#dff3ff;--gold:#ffd166;--ink:#163b39;--paper:#fffdf6;--red:#e76f51}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Vazirmatn",Arial,sans-serif;background:linear-gradient(180deg,#dff5ff 0%,#e9f8e9 48%,#c8ead8 100%);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:920px;margin:auto;padding:18px}
+header{text-align:center;padding:18px 12px 8px}
+.logo{font-size:42px;filter:drop-shadow(0 3px 2px #0001)}
+h1{font-size:clamp(25px,5vw,40px);margin:7px 0;color:var(--deep)}
+.sub{margin:0 auto;color:#37645c;line-height:1.9;max-width:650px}
+.panel{background:#ffffffeb;border:2px solid #ffffff;border-radius:24px;padding:20px;box-shadow:0 12px 30px #185e4b18;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--mint);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--deep);margin-top:4px}
+.stat span{font-size:13px;color:#42675e}
+.progress{height:12px;background:#e6eee9;border-radius:20px;overflow:hidden;margin:15px 0 5px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#22b58c,#b7d94b);transition:width .3s}
+.scene{position:relative;overflow:hidden;border-radius:22px;min-height:245px;background:linear-gradient(#9bdcf4 0 47%,#68bd91 47% 60%,#4b9f78 60% 100%);padding:16px}
+.sun{position:absolute;top:18px;left:22px;font-size:42px}
+.cloud{position:absolute;top:22px;right:20px;font-size:38px;opacity:.8}
+.hills{position:absolute;bottom:80px;left:-5%;width:110%;height:80px;background:#85c88d;border-radius:50% 50% 0 0}
+.water{position:absolute;bottom:0;left:0;right:0;height:105px;background:repeating-linear-gradient(0deg,#3babc0 0 13px,#62c8d1 14px 17px);border-radius:45% 45% 0 0}
+.scene-title{position:relative;z-index:2;color:#064f49;font-weight:bold;font-size:18px;text-shadow:0 1px #fff}
+.items{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding-top:48px}
+.trash{border:2px solid #ffffffb5;background:#ffffffeb;border-radius:16px;padding:9px 12px;min-width:62px;box-shadow:0 5px 10px #174b4530;font-size:29px;transition:transform .15s}
+.trash:active{transform:scale(.9)}
+.trash.done{opacity:.25;pointer-events:none;filter:grayscale(1)}
+.hint{text-align:center;font-size:14px;line-height:1.8;color:#42675e;margin:12px 0 0}
+.primary{border:0;border-radius:15px;padding:13px 22px;background:var(--green);color:white;font-weight:bold;box-shadow:0 5px 0 #056354}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #056354}
+.secondary{border:2px solid #a9dccc;border-radius:14px;padding:11px 18px;background:#f5fffa;color:var(--deep);font-weight:bold}
+.center{text-align:center}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.quiz{display:none}
+.quiz h2,.intro h2{color:var(--deep);margin-top:0}
+.answers{display:grid;gap:10px;margin-top:16px}
+.answer{border:2px solid #d7eee5;background:#f7fffb;padding:13px;border-radius:14px;text-align:right;color:var(--ink)}
+.answer:hover{border-color:#45b99a;background:#eafff4}
+.answer:disabled{cursor:default}
+.feedback{font-weight:bold;min-height:28px;margin-top:12px}
+.badge{display:inline-block;background:#fff2c8;color:#805d00;border-radius:99px;padding:7px 13px;font-size:13px;margin-bottom:10px}
+footer{text-align:center;color:#477068;font-size:12px;padding:10px 0 25px}
+.hidden{display:none!important}
+@media(max-width:520px){.wrap{padding:12px}.panel{padding:15px}.stats{gap:7px}.stat{padding:9px 4px}.stat b{font-size:20px}.scene{min-height:270px}.items{gap:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🦆🌿💧</div>
+  <h1>ماموریت نجات تالاب کافتر</h1>
+  <p class="sub">قهرمان تالاب باش! زباله‌ها را جمع‌آوری کن، به پرسش‌های محیط‌زیستی پاسخ بده و از طبیعت زیبای کافتر مراقبت کن.</p>
+</header>
+
+<section class="panel intro" id="intro">
+  <div class="center"><span class="badge">بازی آموزشی و ماجراجویانه</span></div>
+  <h2>سلام قهرمان کوچک! 👋</h2>
+  <p style="line-height:2">تالاب کافتر خانه‌ی پرندگان و جانوران زیادی است. زباله‌ها و آلودگی، زندگی آن‌ها را تهدید می‌کند. در این مأموریت سه مرحله‌ای باید زباله‌ها را پیدا کنی و با انتخاب‌های درست، از تالاب محافظت کنی.</p>
+  <div class="stats">
+    <div class="stat"><span>مرحله‌ها</span><b>۳</b></div>
+    <div class="stat"><span>زباله‌ها</span><b>۱۵</b></div>
+    <div class="stat"><span>امتیاز کامل</span><b>۱۰۰</b></div>
+  </div>
+  <div class="center actions"><button class="primary" id="startBtn">شروع مأموریت 🚀</button></div>
+</section>
+
+<section class="panel hidden" id="game">
+  <div class="stats">
+    <div class="stat"><span>امتیاز</span><b id="score">۰</b></div>
+    <div class="stat"><span>زباله‌های جمع‌شده</span><b id="trashCount">۰/۵</b></div>
+    <div class="stat"><span>مرحله</span><b id="stageCount">۱/۳</b></div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="scene">
+    <div class="sun">☀️</div><div class="cloud">☁️</div>
+    <div class="hills"></div><div class="water"></div>
+    <div class="scene-title" id="sceneTitle">مرحله اول: ساحل تالاب</div>
+    <div class="items" id="items"></div>
+  </div>
+  <p class="hint" id="hint">روی هر زباله بزن تا آن را از طبیعت جمع‌آوری کنی.</p>
+  <div class="quiz panel" id="quiz">
+    <span class="badge">آزمون قهرمان تالاب</span>
+    <h2 id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="center actions"><button class="primary hidden" id="nextBtn">ادامه مأموریت</button></div>
+  </div>
+</section>
+
+<section class="panel hidden center" id="finish">
+  <div style="font-size:56px">🏆🦆🌱</div>
+  <h2 style="color:var(--deep)">آفرین قهرمان تالاب!</h2>
+  <p style="line-height:2">تو هر سه مرحله را با موفقیت پشت سر گذاشتی. با جمع‌آوری زباله‌ها و یادگیری راه‌های حفاظت از محیط‌زیست، به تالاب کافتر کمک کردی.</p>
+  <div class="stats">
+    <div class="stat"><span>امتیاز نهایی</span><b id="finalScore">۰</b></div>
+    <div class="stat"><span>زباله جمع‌شده</span><b>۱۵</b></div>
+    <div class="stat"><span>عنوان تو</span><b style="font-size:17px">دوست تالاب</b></div>
+  </div>
+  <p id="message" style="font-weight:bold;color:var(--deep);margin-top:18px"></p>
+  <div class="actions"><button class="primary" id="againBtn">بازی دوباره 🔄</button></div>
+</section>
+<footer>ساخته‌شده برای آموزش حفاظت از طبیعت و تالاب کافتر | هر قدم کوچک، برای زمین ارزشمند است 💚</footer>
+</div>
+<script>
+const stages = [
+ {name:"مرحله اول: ساحل تالاب",items:["🥤","🛍️","🥫","🧴","📄"],q:"بهترین کار با زباله‌های پلاستیکی چیست؟",a:["رها کردن آن‌ها در طبیعت","جمع‌آوری و انداختن در سطل مناسب","انداختن در آب تالاب"],correct:1,why:"آفرین! زباله‌ها باید جمع‌آوری و در محل مناسب انداخته شوند."},
+ {name:"مرحله دوم: خانه پرندگان",items:["🥡","🧃","🧻","🍬","🧃"],q:"اگر پرنده‌ای را دیدی که در زباله گیر کرده است، چه کار می‌کنی؟",a:["با احتیاط از یک بزرگ‌تر یا محیط‌بان کمک می‌گیرم","به آن سنگ می‌زنم تا فرار کند","زباله بیشتری نزدیکش می‌ریزم"],correct:0,why:"درست است! برای کمک به جانوران باید از بزرگ‌ترها یا محیط‌بان کمک بگیریم."},
+ {name:"مرحله سوم: آب پاک تالاب",items:["🧪","🛢️","🧴","🥤","🛍️"],q:"کدام کار به پاکیزگی آب تالاب کمک می‌کند؟",a:["ریختن روغن در آب","شستن زباله‌ها داخل تالاب","جلوگیری از ورود فاضلاب و مواد آلوده"],correct:2,why:"آفرین! آب پاک برای زندگی همه جانداران تالاب ضروری است."}
+];
+let stage=0,collected=0,score=0,quizDone=false;
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function updateStats(){ $("score").textContent=fa(score);$("trashCount").textContent=fa(collected)+"/۵";$("stageCount").textContent=fa(stage+1)+"/۳";$("bar").style.width=((stage*6+collected)/18*100)+"%";}
+function start(){stage=0;collected=0;score=0;quizDone=false;$("intro").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");renderStage();}
+function renderStage(){
+ collected=0;quizDone=false;$("quiz").style.display="none";$("hint").classList.remove("hidden");$("hint").textContent="روی هر زباله بزن تا آن را از طبیعت جمع‌آوری کنی."; $("sceneTitle").textContent=stages[stage].name;
+ $("items").innerHTML="";
+ stages[stage].items.forEach((item,i)=>{const b=document.createElement("button");b.className="trash";b.type="button";b.textContent=item;b.setAttribute("aria-label","جمع‌آوری زباله");b.addEventListener("click",()=>{if(b.classList.contains("done"))return;b.classList.add("done");collected++;score+=2;updateStats();if(collected===5){$("hint").textContent="همه زباله‌ها جمع شدند! حالا به پرسش مرحله پاسخ بده.";showQuiz();}});$("items").appendChild(b);});
+ updateStats();
+}
+function showQuiz(){const s=stages[stage];$("quiz").style.display="block";$("question").textContent=s.q;$("answers").innerHTML="";$("feedback").textContent="";$("nextBtn").classList.add("hidden");s.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>{if(quizDone)return;quizDone=true;const good=i===s.correct;if(good){score+=10;$("feedback").textContent="✅ "+s.why;}else{$("feedback").textContent="💡 پاسخ درست: "+s.a[s.correct]+"؛ "+s.why;}[...$("answers").children].forEach((x,j)=>{x.disabled=true;if(j===s.correct)x.style.borderColor="#35a878";});updateStats();$("nextBtn").classList.remove("hidden");});$("answers").appendChild(b);});}
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",()=>{stage++;if(stage<3){renderStage();}else{ $("game").classList.add("hidden");$("finish").classList.remove("hidden");$("finalScore").textContent=fa(score);$("message").textContent=score>=60?"تو یک قهرمان واقعی تالاب هستی! 🌟":"هر بار بازی کنی، چیزهای بیشتری درباره حفاظت از طبیعت یاد می‌گیری!";}});
+$("againBtn").addEventListener("click",start);
+</script>
+</body>
+</html>
